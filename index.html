@@ -226,13 +226,131 @@
   </div>
 </section>
 
-<!-- BẢNG GIÁ TẠM ẨN. Bỏ comment phần này khi cần bật lại.
-<section class="section-pad" id="bang-gia">
-  ... nội dung bảng giá được tạm ẩn theo yêu cầu ...
-</section>
--->
+<section class="section-pad pricing-v5-section" id="bang-gia">
+  <div class="content-container">
+    <div class="section-head pricing-v5-head" data-gsap="fade-up">
+      <div class="section-label">Bảng giá</div>
+      <h2 class="section-title">Bảng giá dịch vụ linh hoạt</h2>
+      <p class="section-sub">Lựa chọn chu kỳ thanh toán tối ưu cho doanh nghiệp và hiệu suất làm việc của bạn. Bắt đầu ngay với 1 tuần dùng thử miễn phí.</p>
+    </div>
 
-<section class="section-pad demo-section">
+    <div class="pricing-v5-switcher-wrap" data-gsap="fade-up" data-delay=".06">
+      <div class="pricing-v5-switcher" role="tablist" aria-label="Chọn chu kỳ thanh toán">
+        <button type="button" class="pricing-v5-tab active" role="tab" aria-selected="true" data-pricing-cycle="1m">
+          <span class="pricing-v5-tab-title">1 Tháng</span>
+          <span class="pricing-v5-tab-sub">199.000đ</span>
+        </button>
+        <button type="button" class="pricing-v5-tab" role="tab" aria-selected="false" data-pricing-cycle="6m">
+          <span class="pricing-v5-tab-title">6 Tháng</span>
+          <span class="pricing-v5-tab-badge">Tiết kiệm 16%</span>
+        </button>
+        <button type="button" class="pricing-v5-tab" role="tab" aria-selected="false" data-pricing-cycle="1y">
+          <span class="pricing-v5-tab-title">1 Năm</span>
+          <span class="pricing-v5-tab-badge pricing-v5-tab-badge-best">Tiết kiệm 37%</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pricing-v5-grid">
+      <article class="pricing-v5-card pricing-v5-card-trial">
+        <div class="pricing-v5-floating-badge pricing-v5-badge-dark">
+          <i class="fa-solid fa-gift" aria-hidden="true"></i> DÙNG THỬ 1 TUẦN
+        </div>
+        <div class="pricing-v5-card-head">
+          <h3 class="pricing-v5-plan-name">
+            <i class="fa-solid fa-rocket" aria-hidden="true"></i> Dùng thử 1 tuần
+          </h3>
+          <p class="pricing-v5-plan-desc">Trải nghiệm thực tế toàn bộ nghiệp vụ kế toán online trước khi quyết định đăng ký.</p>
+          <div class="pricing-v5-price-block">
+            <div class="pricing-v5-price-row">
+              <span class="pricing-v5-amount">0 <span class="pricing-v5-currency">đ</span></span>
+              <span class="pricing-v5-unit">/ 7 ngày</span>
+            </div>
+            <div class="pricing-v5-caption">Miễn phí 1 tuần · Không cần thẻ thanh toán</div>
+          </div>
+        </div>
+
+        <hr class="pricing-v5-divider">
+
+        <ul class="pricing-v5-features">
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Trải nghiệm đầy đủ 12 phân hệ kế toán liên thông</span></li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Đồng bộ hóa đơn điện tử &amp; đối chiếu ngân hàng</span></li>
+          <li class="pricing-v5-callout pricing-v5-callout-neutral">
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+            <div>
+              <strong>Trải nghiệm trọn vẹn trong 1 tuần (7 ngày)</strong>
+              <small>Dữ liệu và chứng từ đã nhập được giữ nguyên hoàn toàn khi nâng cấp gói trả phí.</small>
+            </div>
+          </li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>AI hỗ trợ bóc tách chứng từ &amp; gợi ý hạch toán</span></li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Đáp ứng chuẩn TT99, TT133 và TT152</span></li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Hỗ trợ thiết lập tài khoản qua Zalo &amp; Hotline</span></li>
+        </ul>
+
+        <div class="pricing-v5-card-foot">
+          <a href="https://app.ketoan.one/register" class="btn-outline pricing-v5-cta">
+            Dùng thử 1 tuần miễn phí <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </article>
+
+      <article class="pricing-v5-card pricing-v5-card-pro">
+        <div class="pricing-v5-floating-badge pricing-v5-badge-brand" id="pricingProBadge">
+          <i class="fa-solid fa-crown" aria-hidden="true"></i> <span>PHỔ BIẾN NHẤT</span>
+        </div>
+        <div class="pricing-v5-card-head">
+          <h3 class="pricing-v5-plan-name pricing-v5-plan-name-brand">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Gói PRO — kế toán ONE
+          </h3>
+          <p class="pricing-v5-plan-desc">Phù hợp cho doanh nghiệp, hộ kinh doanh và kế toán dịch vụ cần vận hành chuyên nghiệp, ổn định.</p>
+          <div class="pricing-v5-price-block">
+            <div class="pricing-v5-compare-row" id="pricingCompareRow" hidden>
+              <span class="pricing-v5-old-price" id="pricingOldPrice">1.194.000 đ</span>
+              <span class="pricing-v5-save-pill" id="pricingSavePill">Tiết kiệm 195.000 đ</span>
+            </div>
+            <div class="pricing-v5-price-row">
+              <span class="pricing-v5-amount pricing-v5-amount-brand" id="pricingProAmount">199.000 <span class="pricing-v5-currency">đ</span></span>
+              <span class="pricing-v5-unit" id="pricingProUnit">/ 1 tháng</span>
+            </div>
+            <div class="pricing-v5-caption" id="pricingProCaption">Thanh toán linh hoạt theo tháng · Bao gồm 1 tuần dùng thử</div>
+          </div>
+        </div>
+
+        <hr class="pricing-v5-divider">
+
+        <ul class="pricing-v5-features">
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Toàn bộ 12 phân hệ nghiệp vụ kế toán liên thông</span></li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Tự động nhận hóa đơn điện tử &amp; kết nối ngân hàng</span></li>
+          <li class="pricing-v5-callout pricing-v5-callout-brand">
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+            <div>
+              <strong>Tặng kèm 1 tuần dùng thử miễn phí ngay khi đăng ký</strong>
+              <small>Chu kỳ linh hoạt: 1 tháng (199k) · 6 tháng (999k) · 1 năm (1.499k). Không phát sinh chi phí ẩn.</small>
+            </div>
+          </li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>AI nhập liệu, hạch toán &amp; cảnh báo rủi ro thuế tức thời</span></li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Lập báo cáo tài chính, sổ sách &amp; tờ khai theo TT99, TT133, TT152</span></li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Phân quyền người dùng, lưu lịch sử &amp; sao lưu Cloud 24/7</span></li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Hỗ trợ kỹ thuật ưu tiên qua Zalo, Telegram &amp; Hotline</span></li>
+        </ul>
+
+        <div class="pricing-v5-card-foot">
+          <a href="https://app.ketoan.one/register" class="btn-brand pricing-v5-cta" id="pricingProCta">
+            <span>Đăng ký gói 1 tháng</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <div class="pricing-v5-footer-note" data-gsap="fade-up" data-delay=".12">
+      <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Xuất hóa đơn VAT đầy đủ</span>
+      <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Dùng thử 1 tuần miễn phí trước khi thanh toán</span>
+      <a href="#dang-ky">Cần tư vấn gói cho đại lý thuế / nhiều doanh nghiệp? Liên hệ ngay <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad demo-section" id="video-huong-dan">
   <div class="content-container demo-section-wrap">
     <div class="demo-video-block" data-gsap="fade-up">
       <button type="button" class="demo-video-inner" id="videoBox" aria-label="Xem video giới thiệu kế toán ONE">
@@ -262,6 +380,208 @@
         <li data-gsap="fade-up" data-delay=".24"><div class="demo-feat-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div><div><strong>Báo cáo dễ theo dõi</strong><span>Số liệu được tổng hợp theo thời gian thực và có thể truy ngược chứng từ.</span></div></li>
         <li data-gsap="fade-up" data-delay=".30"><div class="demo-feat-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div><div><strong>Quy trình có kiểm soát</strong><span>Phân quyền thao tác, phê duyệt và lưu lịch sử thay đổi.</span></div></li>
       </ul>
+      <div class="demo-guide-cta" data-gsap="fade-up" data-delay=".34">
+        <a href="huong-dan.html" class="btn-outline">
+          <i class="fa-solid fa-book-open" aria-hidden="true"></i> Xem hướng dẫn sử dụng theo 12 phân hệ <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad support-v5-section" id="ho-tro">
+  <div class="content-container">
+    <div class="section-head support-v5-head" data-gsap="fade-up">
+      <div class="section-label">Hỗ trợ 24/7</div>
+      <h2 class="section-title">Cần hỗ trợ nghiệp vụ hay gặp lỗi?<br>Chúng tôi luôn sẵn sàng xử lý ngay!</h2>
+      <p class="section-sub">Đội ngũ kỹ thuật &amp; tư vấn kế toán trực 24/7 — từ cài đặt ban đầu, đồng bộ hóa đơn đến xử lý tình huống phát sinh. Chỉ cần gọi 2 Hotline Admin hoặc nhắn Zalo để được hỗ trợ trực tiếp.</p>
+    </div>
+
+    <div class="support-v5-window" data-gsap="fade-up" data-delay=".08">
+      <div class="support-v5-topbar">
+        <div class="support-v5-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="support-v5-topbar-title">Kênh hỗ trợ trực tiếp 24/7 — kế toán ONE</div>
+        <div class="support-v5-online-pill">
+          <b class="support-v5-pulse"></b> Đang trực tuyến 24/7
+        </div>
+      </div>
+
+      <div class="support-v5-body">
+        <div class="support-v5-channels">
+          <div class="support-v5-channel">
+            <div class="support-v5-channel-icon support-v5-icon-pink">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            </div>
+            <div class="support-v5-channel-info">
+              <span class="support-v5-channel-tag">Hotline Admin 1 · Kỹ thuật &amp; Triển khai</span>
+              <a href="tel:0392405600" class="support-v5-phone-link">0392 405 600</a>
+              <p>Hỗ trợ cài đặt tài khoản, đồng bộ hóa đơn điện tử, ngân hàng và xử lý sự cố kỹ thuật nhanh.</p>
+            </div>
+            <div class="support-v5-channel-actions">
+              <a href="tel:0392405600" class="btn-brand support-v5-btn">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i> Gọi ngay
+              </a>
+              <button type="button" class="support-v5-copy-btn" data-copy-phone="0392405600" aria-label="Sao chép số điện thoại 0392 405 600">
+                <i class="fa-solid fa-copy" aria-hidden="true"></i> <span>Sao chép</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="support-v5-channel">
+            <div class="support-v5-channel-icon support-v5-icon-pink">
+              <i class="fa-solid fa-headset" aria-hidden="true"></i>
+            </div>
+            <div class="support-v5-channel-info">
+              <span class="support-v5-channel-tag">Hotline Admin 2 · Nghiệp vụ &amp; Tư vấn gói</span>
+              <a href="tel:0335581402" class="support-v5-phone-link">0335 581 402</a>
+              <p>Hướng dẫn hạch toán theo TT99, TT133, TT152, tư vấn gói cước và xuất hóa đơn VAT.</p>
+            </div>
+            <div class="support-v5-channel-actions">
+              <a href="tel:0335581402" class="btn-brand support-v5-btn">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i> Gọi ngay
+              </a>
+              <button type="button" class="support-v5-copy-btn" data-copy-phone="0335581402" aria-label="Sao chép số điện thoại 0335 581 402">
+                <i class="fa-solid fa-copy" aria-hidden="true"></i> <span>Sao chép</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="support-v5-channel support-v5-channel-zalo">
+            <div class="support-v5-channel-icon support-v5-icon-zalo">
+              <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
+            </div>
+            <div class="support-v5-channel-info">
+              <span class="support-v5-channel-tag support-v5-tag-zalo">Chat Zalo 24/7 · Phản hồi tức thì</span>
+              <strong class="support-v5-channel-title">Nhắn tin trực tiếp đội ngũ kế toán ONE</strong>
+              <p>Gửi ảnh chụp màn hình, file hóa đơn mẫu hoặc hỗ trợ UltraView / gọi màn hình xử lý trực tiếp ngay trên máy của bạn.</p>
+            </div>
+            <div class="support-v5-channel-actions">
+              <a href="https://zalo.me/1479234215132012086" target="_blank" rel="noopener" class="support-v5-zalo-btn">
+                <i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Chat Zalo ngay
+              </a>
+              <a href="https://t.me/tieu_exe" target="_blank" rel="noopener" class="support-v5-tg-link">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Telegram: @tieu_exe
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="support-v5-qr-card">
+          <div class="support-v5-qr-badge">
+            <i class="fa-solid fa-comment-dots" aria-hidden="true"></i> QUÉT MÃ ZALO
+          </div>
+          <div class="support-v5-qr-frame">
+            <img src="assets/zalo-qr.png" alt="Mã QR Zalo hỗ trợ 24/7 kế toán ONE" loading="lazy">
+          </div>
+          <h3>Hỗ trợ trực tiếp qua Zalo</h3>
+          <p>Mở ứng dụng Zalo và quét mã để kết nối thẳng với kỹ thuật viên kế toán ONE.</p>
+          <ul class="support-v5-commitments">
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Trực 24/7, kể cả cuối tuần &amp; cao điểm quyết toán</span></li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Hỗ trợ UltraView &amp; xử lý lỗi trực tiếp</span></li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Tiếp nhận &amp; bổ sung tính năng theo yêu cầu</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad faq-v5-section" id="cau-hoi-thuong-gap">
+  <div class="content-container">
+    <div class="section-head faq-v5-head" data-gsap="fade-up">
+      <div class="section-label">Hỏi đáp</div>
+      <h2 class="section-title">Câu Hỏi Thường Gặp</h2>
+      <p class="section-sub">Những giải đáp chi tiết về cách sử dụng, tính bảo mật, bảng giá và chính sách hỗ trợ của phần mềm kế toán ONE.</p>
+    </div>
+
+    <div class="faq-v5-shell" data-gsap="fade-up" data-delay=".06">
+      <div class="faq-v5-list">
+        <article class="faq-v5-item is-open">
+          <button type="button" class="faq-v5-trigger" aria-expanded="true">
+            <span>Phần mềm kế toán ONE hoạt động như thế nào?</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="faq-v5-panel">
+            <div class="faq-v5-panel-inner">
+              <p>kế toán ONE là phần mềm kế toán online chạy trực tiếp trên trình duyệt web, không cần cài đặt nặng máy. Bạn chỉ cần đăng nhập để đồng bộ hóa đơn điện tử, nhập sao kê ngân hàng, theo dõi kho và để AI hỗ trợ bóc tách chứng từ, gợi ý hạch toán cũng như tổng hợp sổ sách, báo cáo tài chính theo thời gian thực.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="faq-v5-item">
+          <button type="button" class="faq-v5-trigger" aria-expanded="false">
+            <span>Tôi có được dùng thử miễn phí trước khi đăng ký gói trả phí không?</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="faq-v5-panel">
+            <div class="faq-v5-panel-inner">
+              <p>Có. Mọi tài khoản mới đều được <strong>dùng thử miễn phí 1 tuần (7 ngày)</strong> đầy đủ 12 phân hệ nghiệp vụ mà không cần thẻ thanh toán. Toàn bộ dữ liệu, chứng từ và danh mục đã thiết lập trong thời gian dùng thử sẽ được giữ nguyên hoàn toàn khi bạn nâng cấp.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="faq-v5-item">
+          <button type="button" class="faq-v5-trigger" aria-expanded="false">
+            <span>Chi phí sử dụng phần mềm kế toán ONE là bao nhiêu?</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="faq-v5-panel">
+            <div class="faq-v5-panel-inner">
+              <p>Gói PRO trọn gói đầy đủ tính năng có 3 chu kỳ linh hoạt: <strong>1 tháng — 199.000đ</strong>, <strong>6 tháng — 999.000đ</strong> (tiết kiệm 16%) và <strong>1 năm — 1.499.000đ</strong> (tiết kiệm 37%, chỉ khoảng 125.000đ/tháng). Không phát sinh chi phí ẩn và hỗ trợ xuất hóa đơn VAT đầy đủ cho doanh nghiệp.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="faq-v5-item">
+          <button type="button" class="faq-v5-trigger" aria-expanded="false">
+            <span>Dữ liệu kế toán và hóa đơn lưu trên hệ thống có an toàn không?</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="faq-v5-panel">
+            <div class="faq-v5-panel-inner">
+              <p>Có. Toàn bộ dữ liệu được mã hóa đường truyền SSL/TLS, lưu trữ tách biệt theo từng doanh nghiệp trên hạ tầng Cloud và tự động sao lưu định kỳ 24/7. Doanh nghiệp có thể phân quyền chi tiết theo từng nhân sự và theo dõi đầy đủ lịch sử chỉnh sửa chứng từ.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="faq-v5-item">
+          <button type="button" class="faq-v5-trigger" aria-expanded="false">
+            <span>Phần mềm có đáp ứng Thông tư 99, Thông tư 133 và Thông tư 152 không?</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="faq-v5-panel">
+            <div class="faq-v5-panel-inner">
+              <p>Có. kế toán ONE đáp ứng đầy đủ chế độ kế toán theo <strong>Thông tư 99/2025/TT-BTC</strong>, <strong>Thông tư 133</strong> cho doanh nghiệp nhỏ &amp; vừa và <strong>Thông tư 152</strong> cho hộ kinh doanh. Biểu mẫu sổ sách, báo cáo tài chính và tờ khai thuế được cập nhật liên tục theo quy định mới.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="faq-v5-item">
+          <button type="button" class="faq-v5-trigger" aria-expanded="false">
+            <span>Có hỗ trợ đồng bộ hóa đơn điện tử và đối chiếu ngân hàng tự động không?</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="faq-v5-panel">
+            <div class="faq-v5-panel-inner">
+              <p>Có. Hệ thống đồng bộ hóa đơn điện tử đầu vào/đầu ra, kết hợp AI bóc tách dữ liệu chứng từ và đề xuất hạch toán tự động. Đồng thời, bạn có thể nhập sao kê ngân hàng để hệ thống gợi ý đối chiếu giao dịch, giúp giảm tới 90% thời gian nhập liệu thủ công.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="faq-v5-item">
+          <button type="button" class="faq-v5-trigger" aria-expanded="false">
+            <span>Khi gặp lỗi hoặc cần hướng dẫn, tôi liên hệ hỗ trợ như thế nào?</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="faq-v5-panel">
+            <div class="faq-v5-panel-inner">
+              <p>Đội ngũ kỹ thuật &amp; tư vấn kế toán hỗ trợ <strong>24/7</strong> qua 2 số Hotline Admin (<a href="tel:0392405600">0392 405 600</a> hoặc <a href="tel:0335581402">0335 581 402</a>), <a href="https://zalo.me/1479234215132012086" target="_blank" rel="noopener">Chat Zalo trực tiếp</a> hoặc Telegram (<a href="https://t.me/tieu_exe" target="_blank" rel="noopener">@tieu_exe</a>). Kỹ thuật viên sẵn sàng hỗ trợ qua UltraView / gọi màn hình để xử lý ngay cho bạn.</p>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -316,7 +636,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="components.js?v=20260515v3"></script>
+<script src="components.js?v=20261209v2"></script>
 <script>
   renderNavbar("home");
   document.getElementById("marquee-slot").replaceWith(renderMarquee());

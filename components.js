@@ -86,13 +86,16 @@ function renderNavbar(activePage = "") {
           </div>
         </div>
 
+        <a href="${root}index.html#bang-gia" class="nav-link">Bảng giá</a>
+
         <div class="nav-group">
-          <a href="#" class="nav-link has-dropdown">Hỗ trợ</a>
+          <a href="${root}huong-dan.html" class="nav-link has-dropdown ${activePage === "huong-dan" ? "active" : ""}">Hỗ trợ</a>
           <div class="drop-wrap">
-            <a href="#" class="drop-item"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Tài liệu hướng dẫn</a>
-            <a href="#" class="drop-item"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>Video hướng dẫn</a>
-            <a href="#" class="drop-item"><i class="fa-solid fa-circle-question" aria-hidden="true"></i>Câu hỏi thường gặp</a>
-            <a href="#dang-ky" class="drop-item"><i class="fa-solid fa-comments" aria-hidden="true"></i>Liên hệ hỗ trợ</a>
+            <a href="${root}huong-dan.html" class="drop-item"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Hướng dẫn theo phân hệ</a>
+            <a href="${root}index.html#ho-tro" class="drop-item"><i class="fa-solid fa-headset" aria-hidden="true"></i>Hỗ trợ trực tiếp 24/7</a>
+            <a href="${root}index.html#video-huong-dan" class="drop-item"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>Video hướng dẫn</a>
+            <a href="${root}index.html#cau-hoi-thuong-gap" class="drop-item"><i class="fa-solid fa-circle-question" aria-hidden="true"></i>Câu hỏi thường gặp</a>
+            <a href="${root}index.html#dang-ky" class="drop-item"><i class="fa-solid fa-comments" aria-hidden="true"></i>Liên hệ tư vấn</a>
           </div>
         </div>
 
@@ -116,6 +119,8 @@ function renderNavbar(activePage = "") {
   drawer.innerHTML = `
     <a href="${root}index.html">Trang chủ</a>
     <a href="${root}tinh-nang.html">Tính năng</a>
+    <a href="${root}index.html#bang-gia">Bảng giá</a>
+    <a href="${root}huong-dan.html">Hướng dẫn sử dụng</a>
     <a href="${root}tin-tuc.html">Tin tức</a>
     <a href="${root}index.html#dang-ky">Liên hệ</a>
     <a href="${CONTACT.loginHref}">Đăng nhập</a>
@@ -183,7 +188,9 @@ function renderFooter() {
         <div>
           <h4>Hỗ trợ</h4>
           <ul>
+            <li><a href="${root}huong-dan.html">Hướng dẫn theo phân hệ</a></li>
             <li><a href="${root}tinh-nang.html">Xem toàn bộ phân hệ</a></li>
+            <li><a href="${root}index.html#bang-gia">Bảng giá dịch vụ</a></li>
             <li><a href="${root}tin-tuc.html">Tin tức & kiến thức</a></li>
             <li><a href="${CONTACT.registerHref}">Đăng ký dùng thử</a></li>
             <li><a href="${CONTACT.loginHref}">Đăng nhập phần mềm</a></li>

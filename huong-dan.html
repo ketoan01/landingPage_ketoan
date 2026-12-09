@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Hướng dẫn sử dụng kế toán ONE – Tài liệu chi tiết theo 12 phân hệ</title>
+  <meta name="title" content="Hướng dẫn sử dụng kế toán ONE – Tài liệu chi tiết theo 12 phân hệ">
+  <meta name="description" content="Hướng dẫn sử dụng phần mềm kế toán ONE chi tiết theo từng phân hệ: Thiết lập công ty TT99, Tổng quan tài chính, Mua hàng hóa XML, Số dư đầu kỳ, Chứng từ nghiệp vụ khác và 12 phân hệ kế toán.">
+  <meta name="keywords" content="hướng dẫn sử dụng kế toán ONE, hướng dẫn phần mềm kế toán, thiết lập Thông tư 99, nhập số dư đầu kỳ, nhập XML hóa đơn mua hàng, chứng từ nghiệp vụ khác">
+  <meta name="author" content="CÔNG TY TNHH BANANA SOFTWARE">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ketoan.one/huong-dan.html">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ketoan.one/huong-dan.html">
+  <meta property="og:title" content="Hướng dẫn sử dụng kế toán ONE theo 12 phân hệ">
+  <meta property="og:description" content="Tài liệu hướng dẫn thao tác từng bước kèm màn hình thực tế của phần mềm kế toán ONE.">
+  <meta property="og:image" content="https://ketoan.one/assets/og-image.png">
+  <meta property="og:site_name" content="kế toán ONE">
+  <meta property="og:locale" content="vi_VN">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme-v5.css">
+  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+  <!-- PostHog Analytics -->
+  <script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_kPiLLWs7uVfBCWPYjdEPcVj9pf8ShkirvT69tZ2UBxta', {
+  api_host: 'https://us.i.posthog.com',
+  defaults: '2026-05-30',
+  });
+  </script>
+</head>
+<body>
+
+<section class="page-hero news-hero-bg guide-v5-hero">
+  <div class="breadcrumb" data-gsap="fade-up">
+    <a href="index.html">Trang chủ</a><span>›</span><span style="color:rgba(255,255,255,.92)">Hướng dẫn sử dụng</span>
+  </div>
+  <div class="section-label" data-gsap="fade-up" data-delay=".05">Tài liệu hướng dẫn</div>
+  <h1 class="section-title" data-gsap="fade-up" data-delay=".1">Hướng dẫn sử dụng theo phân hệ</h1>
+  <p class="section-sub" data-gsap="fade-up" data-delay=".15">Chọn đúng phân hệ trong phần mềm kế toán ONE để xem hướng dẫn thao tác từng bước kèm ảnh màn hình thực tế.</p>
+
+  <div class="guide-v5-hero-tools" data-gsap="fade-up" data-delay=".2">
+    <label class="search-bar guide-v5-search">
+      <i class="fa-solid fa-search" aria-hidden="true"></i>
+      <input type="search" id="guideSearchInput" placeholder="Tìm phân hệ hoặc nghiệp vụ (VD: mua hàng, số dư, TT99, XML)...">
+    </label>
+    <div class="guide-v5-quick-chips" aria-label="Phân hệ phổ biến">
+      <span>Xem nhanh:</span>
+      <button type="button" class="guide-v5-chip" data-jump-guide="he-thong">Thiết lập công ty &amp; TT99</button>
+      <button type="button" class="guide-v5-chip" data-jump-guide="tong-quan">Tổng quan tài chính</button>
+      <button type="button" class="guide-v5-chip" data-jump-guide="tien-ngan-hang">Tiền &amp; ngân hàng</button>
+      <button type="button" class="guide-v5-chip" data-jump-guide="mua-hang">Mua hàng hóa (XML)</button>
+      <button type="button" class="guide-v5-chip" data-jump-guide="kiem-soat-tu-dong">Bác sĩ sổ sách (Pre-Audit)</button>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad guide-v5-workspace">
+  <div class="content-container">
+    <div class="guide-v5-mobile-picker">
+      <label for="guideMobileSelect">Chọn phân hệ cần xem:</label>
+      <select id="guideMobileSelect" aria-label="Chọn phân hệ hướng dẫn"></select>
+    </div>
+
+    <div class="guide-v5-layout">
+      <aside class="guide-v5-sidebar" aria-label="Danh sách 12 phân hệ">
+        <div class="guide-v5-sidebar-head">
+          <h4>12 Phân hệ phần mềm</h4>
+          <span class="guide-v5-count" id="guideIllustratedCount"></span>
+        </div>
+        <nav class="guide-v5-nav" id="guideSidebarNav"></nav>
+
+        <div class="guide-v5-support-box">
+          <strong>Cần hỗ trợ thao tác trực tiếp?</strong>
+          <p>Đội ngũ kỹ thuật hỗ trợ 24/7 qua Hotline &amp; Zalo gọi màn hình.</p>
+          <a href="tel:0392405600" class="guide-v5-support-line"><i class="fa-solid fa-phone" aria-hidden="true"></i> 0392 405 600</a>
+          <a href="tel:0335581402" class="guide-v5-support-line"><i class="fa-solid fa-phone" aria-hidden="true"></i> 0335 581 402</a>
+          <a href="https://zalo.me/1479234215132012086" target="_blank" rel="noopener" class="guide-v5-support-zalo">
+            <i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Chat Zalo 24/7
+          </a>
+        </div>
+      </aside>
+
+      <main class="guide-v5-main" id="guideContentArea" aria-live="polite"></main>
+    </div>
+  </div>
+</section>
+
+<div class="guide-v5-lightbox" id="guideLightbox" hidden role="dialog" aria-modal="true" aria-label="Phóng to ảnh màn hình phần mềm">
+  <button type="button" class="guide-v5-lightbox-close" id="guideLightboxClose" aria-label="Đóng ảnh phóng to">
+    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+  </button>
+  <figure class="guide-v5-lightbox-figure">
+    <img id="guideLightboxImg" src="" alt="">
+    <figcaption id="guideLightboxCaption"></figcaption>
+  </figure>
+</div>
+
+<div id="cta-slot"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="components.js?v=20261209v2"></script>
+<script src="guides-data.js?v=20261209v2"></script>
+<script>
+  renderNavbar("huong-dan");
+  document.getElementById("cta-slot").replaceWith(renderCTABand());
+  renderFooter();
+  refreshIcons();
+</script>
+<script src="main.js"></script>
+<script>
+(function initGuidesPage() {
+  const guides = Array.isArray(window.KETOAN_GUIDES) ? window.KETOAN_GUIDES : [];
+  if (!guides.length) return;
+
+  const sidebarNav = document.getElementById("guideSidebarNav");
+  const mobileSelect = document.getElementById("guideMobileSelect");
+  const contentArea = document.getElementById("guideContentArea");
+  const searchInput = document.getElementById("guideSearchInput");
+  const illustratedCountEl = document.getElementById("guideIllustratedCount");
+
+  const lightbox = document.getElementById("guideLightbox");
+  const lightboxImg = document.getElementById("guideLightboxImg");
+  const lightboxCaption = document.getElementById("guideLightboxCaption");
+  const lightboxClose = document.getElementById("guideLightboxClose");
+
+  const normalizeText = (text) => String(text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "d")
+    .toLowerCase();
+
+  const hasImages = (guide) => guide.steps.some((step) => Boolean(step.image));
+
+  const illustratedTotal = guides.filter(hasImages).length;
+  if (illustratedCountEl) {
+    illustratedCountEl.textContent = `${illustratedTotal}/${guides.length} có ảnh`;
+  }
+
+  let activeId = guides[0].id;
+  let searchTerm = "";
+
+  const getInitialIdFromHash = () => {
+    const hash = window.location.hash.replace(/^#/, "").trim();
+    if (hash && guides.some((g) => g.id === hash)) return hash;
+    return guides[0].id;
+  };
+
+  const openLightbox = (src, alt, caption) => {
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || "";
+    lightboxCaption.textContent = caption || alt || "";
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeLightbox = () => {
+    lightbox.hidden = true;
+    lightboxImg.src = "";
+    document.body.style.overflow = "";
+  };
+
+  lightboxClose.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
+  });
+
+  const renderSidebar = () => {
+    const query = normalizeText(searchTerm.trim());
+    const filtered = query
+      ? guides.filter((g) => {
+          const haystack = normalizeText([
+            g.name,
+            g.shortDesc,
+            ...(g.submenus || []),
+            ...g.steps.map((s) => `${s.title} ${s.summary} ${(s.points || []).join(" ")}`)
+          ].join(" "));
+          return haystack.includes(query);
+        })
+      : guides;
+
+    if (!filtered.length) {
+      sidebarNav.innerHTML = `<div class="guide-v5-empty-nav">Không tìm thấy phân hệ phù hợp với "${escapeHtml(searchTerm)}".</div>`;
+    } else {
+      sidebarNav.innerHTML = filtered.map((g) => {
+        const illustrated = hasImages(g);
+        const isActive = g.id === activeId;
+        return `
+          <button type="button" class="guide-v5-nav-item ${isActive ? "active" : ""}" data-guide-id="${g.id}">
+            <span class="guide-v5-nav-icon"><i class="fa-solid ${g.icon}" aria-hidden="true"></i></span>
+            <span class="guide-v5-nav-meta">
+              <strong>${g.order}. ${g.name}</strong>
+              <small>${g.submenus.length} mục con</small>
+            </span>
+            ${illustrated ? `<span class="guide-v5-nav-pill" title="Đã có ảnh màn hình thực tế"><i class="fa-solid fa-images" aria-hidden="true"></i> Có ảnh</span>` : ""}
+          </button>
+        `;
+      }).join("");
+    }
+
+    mobileSelect.innerHTML = guides.map((g) => {
+      const suffix = hasImages(g) ? " (Có ảnh)" : "";
+      return `<option value="${g.id}" ${g.id === activeId ? "selected" : ""}>${g.order}. ${g.name}${suffix}</option>`;
+    }).join("");
+
+    sidebarNav.querySelectorAll("[data-guide-id]").forEach((btn) => {
+      btn.addEventListener("click", () => selectGuide(btn.dataset.guideId, true));
+    });
+
+    if (query && filtered.length && !filtered.some((g) => g.id === activeId)) {
+      activeId = filtered[0].id;
+      renderContent();
+      renderSidebar();
+    }
+  };
+
+  const renderContent = () => {
+    const idx = guides.findIndex((g) => g.id === activeId);
+    const guide = guides[idx] || guides[0];
+    const prevGuide = idx > 0 ? guides[idx - 1] : null;
+    const nextGuide = idx < guides.length - 1 ? guides[idx + 1] : null;
+    const illustrated = hasImages(guide);
+
+    const stepsHtml = guide.steps.map((step, sIdx) => {
+      const stepNum = String(sIdx + 1).padStart(2, "0");
+      const pointsHtml = (step.points || []).map((pt) => `
+        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${pt}</span></li>
+      `).join("");
+
+      const tipHtml = step.tip ? `
+        <div class="guide-v5-tip">
+          <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+          <div><strong>Mẹo thao tác nhanh:</strong> ${step.tip}</div>
+        </div>
+      ` : "";
+
+      const imageHtml = step.image ? `
+        <figure class="guide-v5-shot">
+          <button type="button" class="guide-v5-shot-btn" data-zoom-src="${step.image}" data-zoom-alt="${escapeHtml(step.imageAlt || step.title)}" data-zoom-caption="${escapeHtml(step.imageCaption || step.title)}">
+            <div class="guide-v5-shot-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <b>app.ketoan.one · ${guide.name}</b>
+              <em class="guide-v5-zoom-hint"><i class="fa-solid fa-expand" aria-hidden="true"></i> Phóng to</em>
+            </div>
+            <img src="${step.image}" alt="${escapeHtml(step.imageAlt || step.title)}" decoding="async">
+          </button>
+          <figcaption>${escapeHtml(step.imageCaption || step.title)}</figcaption>
+        </figure>
+      ` : "";
+
+      return `
+        <article class="guide-v5-step">
+          <div class="guide-v5-step-head">
+            <span class="guide-v5-step-num">${stepNum}</span>
+            <div>
+              ${step.badge ? `<span class="guide-v5-step-badge">${step.badge}</span>` : ""}
+              <h3>${step.title}</h3>
+            </div>
+          </div>
+          <p class="guide-v5-step-summary">${step.summary}</p>
+          ${pointsHtml ? `<ul class="guide-v5-points">${pointsHtml}</ul>` : ""}
+          ${imageHtml}
+          ${tipHtml}
+        </article>
+      `;
+    }).join("");
+
+    const upcomingShotNotice = !illustrated ? `
+      <div class="guide-v5-shot-pending">
+        <div class="guide-v5-shot-pending-icon"><i class="fa-solid fa-images" aria-hidden="true"></i></div>
+        <div>
+          <strong>Ảnh màn hình chi tiết cho phân hệ "${guide.name}" đang được bổ sung</strong>
+          <p>Bạn đã có thể thao tác trực tiếp trên phần mềm ngay hôm nay. Nếu cần hướng dẫn nhanh từng bước hoặc xem demo trực tiếp phân hệ này, hãy nhắn Zalo 24/7 hoặc gọi Hotline Admin.</p>
+        </div>
+        <a href="https://zalo.me/1479234215132012086" target="_blank" rel="noopener" class="support-v5-zalo-btn">
+          <i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Hỏi Admin qua Zalo
+        </a>
+      </div>
+    ` : "";
+
+    contentArea.innerHTML = `
+      <header class="guide-v5-module-header">
+        <div class="guide-v5-module-top">
+          <div class="guide-v5-module-icon"><i class="fa-solid ${guide.icon}" aria-hidden="true"></i></div>
+          <div>
+            <div class="guide-v5-module-kicker">Phân hệ ${guide.order} / ${String(guides.length).padStart(2, "0")} ${illustrated ? "· Có ảnh màn hình thực tế" : "· Tóm tắt quy trình"}</div>
+            <h2>${guide.name}</h2>
+          </div>
+          <a href="https://app.ketoan.one/register" class="btn-brand guide-v5-try-btn">
+            Mở phần mềm <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <p class="guide-v5-module-desc">${guide.shortDesc}</p>
+        <div class="guide-v5-submenus" aria-label="Các màn hình trong phân hệ ${guide.name}">
+          <span class="guide-v5-submenus-label">Gồm các mục:</span>
+          ${guide.submenus.map((m) => `<span class="guide-v5-submenu-pill">${m}</span>`).join("")}
+        </div>
+      </header>
+
+      <div class="guide-v5-steps">
+        ${stepsHtml}
+        ${upcomingShotNotice}
+      </div>
+
+      <nav class="guide-v5-pager" aria-label="Chuyển phân hệ">
+        ${prevGuide ? `
+          <button type="button" class="guide-v5-pager-btn" data-guide-id="${prevGuide.id}">
+            <span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Phân hệ trước</span>
+            <strong>${prevGuide.order}. ${prevGuide.name}</strong>
+          </button>
+        ` : "<div></div>"}
+        ${nextGuide ? `
+          <button type="button" class="guide-v5-pager-btn guide-v5-pager-next" data-guide-id="${nextGuide.id}">
+            <span>Phân hệ tiếp theo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            <strong>${nextGuide.order}. ${nextGuide.name}</strong>
+          </button>
+        ` : "<div></div>"}
+      </nav>
+    `;
+
+    contentArea.querySelectorAll("[data-guide-id]").forEach((btn) => {
+      btn.addEventListener("click", () => selectGuide(btn.dataset.guideId, true));
+    });
+    contentArea.querySelectorAll("[data-zoom-src]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openLightbox(btn.dataset.zoomSrc, btn.dataset.zoomAlt, btn.dataset.zoomCaption);
+      });
+    });
+  };
+
+  const selectGuide = (id, scrollIntoView = false) => {
+    if (!guides.some((g) => g.id === id)) return;
+    activeId = id;
+    if (window.location.hash !== `#${id}`) {
+      history.replaceState(null, "", `#${id}`);
+    }
+    renderSidebar();
+    renderContent();
+    if (scrollIntoView) {
+      const workspace = document.querySelector(".guide-v5-workspace");
+      if (workspace) {
+        const y = workspace.getBoundingClientRect().top + window.scrollY - 82;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+    }
+  };
+
+  mobileSelect.addEventListener("change", () => selectGuide(mobileSelect.value, false));
+  searchInput.addEventListener("input", () => {
+    searchTerm = searchInput.value;
+    renderSidebar();
+  });
+
+  document.querySelectorAll("[data-jump-guide]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchTerm = "";
+      selectGuide(btn.dataset.jumpGuide, true);
+    });
+  });
+
+  window.addEventListener("hashchange", () => {
+    const hashId = getInitialIdFromHash();
+    if (hashId !== activeId) selectGuide(hashId, false);
+  });
+
+  activeId = getInitialIdFromHash();
+  renderSidebar();
+  renderContent();
+})();
+</script>
+</body>
+</html>

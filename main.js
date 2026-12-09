@@ -44,6 +44,7 @@ if (hasGSAP) {
 
   staggerGroup(".about-card");
   staggerGroup(".feat-card", .06);
+  staggerGroup(".pricing-v5-card", .08);
   staggerGroup(".tn-card", .06);
   staggerGroup(".news-card", .07);
   staggerGroup(".detail-benefits li", .07);
@@ -103,5 +104,136 @@ document.querySelectorAll(".filter-btn[data-cat]").forEach((button) => {
     });
   });
 });
+
+/* Pricing billing cycle switcher (1 tháng / 6 tháng / 1 năm). */
+const pricingCycleTabs = document.querySelectorAll("[data-pricing-cycle]");
+if (pricingCycleTabs.length) {
+  const PRICING_PLANS = {
+    "1m": {
+      amount: "199.000",
+      unit: "/ 1 tháng",
+      caption: "Thanh toán linh hoạt theo tháng · Bao gồm 1 tuần dùng thử",
+      badge: "PHỔ BIẾN NHẤT",
+      cta: "Đăng ký gói 1 tháng",
+      oldPrice: "",
+      saveText: ""
+    },
+    "6m": {
+      amount: "999.000",
+      unit: "/ 6 tháng",
+      caption: "Chỉ 166.500 đ / tháng · Bao gồm 1 tuần dùng thử",
+      badge: "TIẾT KIỆM 16%",
+      cta: "Đăng ký gói 6 tháng",
+      oldPrice: "1.194.000 đ",
+      saveText: "Tiết kiệm 195.000 đ"
+    },
+    "1y": {
+      amount: "1.499.000",
+      unit: "/ 1 năm",
+      caption: "Chỉ ~125.000 đ / tháng · Bao gồm 1 tuần dùng thử",
+      badge: "TIẾT KIỆM NHẤT · -37%",
+      cta: "Đăng ký gói 1 năm",
+      oldPrice: "2.388.000 đ",
+      saveText: "Tiết kiệm 889.000 đ"
+    }
+  };
+
+  const amountEl = document.getElementById("pricingProAmount");
+  const unitEl = document.getElementById("pricingProUnit");
+  const captionEl = document.getElementById("pricingProCaption");
+  const badgeSpan = document.querySelector("#pricingProBadge span");
+  const ctaSpan = document.querySelector("#pricingProCta span");
+  const compareRow = document.getElementById("pricingCompareRow");
+  const oldPriceEl = document.getElementById("pricingOldPrice");
+  const savePillEl = document.getElementById("pricingSavePill");
+
+  const applyPricingCycle = (cycle) => {
+    const plan = PRICING_PLANS[cycle] || PRICING_PLANS["1m"];
+
+    pricingCycleTabs.forEach((tab) => {
+      const isActive = tab.dataset.pricingCycle === cycle;
+      tab.classList.toggle("active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+    });
+
+    if (amountEl) {
+      amountEl.classList.add("is-updating");
+      window.setTimeout(() => {
+        amountEl.innerHTML = `${plan.amount} <span class="pricing-v5-currency">đ</span>`;
+        amountEl.classList.remove("is-updating");
+      }, 90);
+    }
+    if (unitEl) unitEl.textContent = plan.unit;
+    if (captionEl) captionEl.textContent = plan.caption;
+    if (badgeSpan) badgeSpan.textContent = plan.badge;
+    if (ctaSpan) ctaSpan.textContent = plan.cta;
+
+    if (compareRow) {
+      if (plan.oldPrice) {
+        compareRow.hidden = false;
+        if (oldPriceEl) oldPriceEl.textContent = plan.oldPrice;
+        if (savePillEl) savePillEl.textContent = plan.saveText;
+      } else {
+        compareRow.hidden = true;
+      }
+    }
+  };
+
+  pricingCycleTabs.forEach((tab) => {
+    tab.addEventListener("click", () => applyPricingCycle(tab.dataset.pricingCycle));
+  });
+}
+
+/* Support 24/7: quick copy phone number buttons. */
+document.querySelectorAll("[data-copy-phone]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const phone = button.dataset.copyPhone || "";
+    const label = button.querySelector("span");
+    const defaultText = label ? label.textContent : "Sao chép";
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(phone);
+      } else {
+        const tmp = document.createElement("textarea");
+        tmp.value = phone;
+        tmp.style.position = "fixed";
+        tmp.style.opacity = "0";
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+      }
+      button.classList.add("is-copied");
+      if (label) label.textContent = "Đã sao chép";
+      window.setTimeout(() => {
+        button.classList.remove("is-copied");
+        if (label) label.textContent = defaultText;
+      }, 1800);
+    } catch (err) {
+      console.error("Copy phone failed:", err);
+    }
+  });
+});
+
+/* FAQ accordion (single-open smooth toggle). */
+const faqItems = document.querySelectorAll(".faq-v5-item");
+if (faqItems.length) {
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector(".faq-v5-trigger");
+    if (!trigger) return;
+    trigger.addEventListener("click", () => {
+      const willOpen = !item.classList.contains("is-open");
+      faqItems.forEach((other) => {
+        other.classList.remove("is-open");
+        const otherBtn = other.querySelector(".faq-v5-trigger");
+        if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+      });
+      if (willOpen) {
+        item.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+}
 
 console.info("KeToan Cloud UI loaded");
