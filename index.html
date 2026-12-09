@@ -353,22 +353,16 @@
 <section class="section-pad demo-section" id="video-huong-dan">
   <div class="content-container demo-section-wrap">
     <div class="demo-video-block" data-gsap="fade-up">
-      <button type="button" class="demo-video-inner" id="videoBox" aria-label="Xem video giới thiệu kế toán ONE">
-        <div class="demo-window-bar"><span></span><span></span><span></span><b>kế toán ONE / Tổng quan</b></div>
-        <div class="demo-dashboard">
-          <div class="demo-sidebar">
-            <span class="active"></span><span></span><span></span><span></span><span></span>
-          </div>
-          <div class="demo-main">
-            <div class="demo-title-row"><span></span><b></b></div>
-            <div class="demo-kpis"><i></i><i></i><i></i></div>
-            <div class="demo-chart-card"><svg viewBox="0 0 360 100"><path d="M0 78 C55 82 72 48 120 59 C168 70 186 28 228 43 C276 60 295 21 360 16"></path></svg></div>
-          </div>
-        </div>
+      <button type="button" class="demo-video-inner demo-video-poster" id="videoBox" aria-label="Xem video giới thiệu kế toán ONE có thuyết minh">
+        <img src="assets/video/poster-ketoan-one.png?v=2" alt="Video hướng dẫn sử dụng phần mềm kế toán ONE" class="demo-poster-img" loading="lazy">
         <span class="demo-play-btn"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
-        <span class="demo-play-label">Xem video giới thiệu</span>
+        <span class="demo-play-label"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> Xem video hướng dẫn (Thuyết minh &amp; Phụ đề)</span>
       </button>
-      <iframe id="demoIframe" class="demo-iframe" src="" allow="autoplay; encrypted-media" allowfullscreen title="Video giới thiệu kế toán ONE"></iframe>
+      <video id="demoVideo" class="demo-video-player" controls playsinline preload="metadata" poster="assets/video/poster-ketoan-one.png?v=2">
+        <source src="assets/video/gioi-thieu-ketoan-one.mp4?v=2" type="video/mp4">
+        <track kind="subtitles" srclang="vi" label="Tiếng Việt" src="assets/video/gioi-thieu-ketoan-one.vtt?v=2">
+        Trình duyệt của bạn không hỗ trợ phát video HTML5.
+      </video>
     </div>
 
     <div class="demo-text-block">
@@ -647,10 +641,10 @@
 <script src="main.js"></script>
 <script>
   document.getElementById("videoBox").addEventListener("click", function () {
-    const iframe = document.getElementById("demoIframe");
-    iframe.src = "https://www.youtube.com/embed/SlQR9iu09bQ?autoplay=1";
+    const video = document.getElementById("demoVideo");
     this.hidden = true;
-    iframe.classList.add("show");
+    video.classList.add("show");
+    video.play().catch(function () {});
   });
 
   document.getElementById("regForm").addEventListener("submit", function (event) {

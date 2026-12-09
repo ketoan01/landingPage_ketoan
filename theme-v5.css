@@ -470,12 +470,16 @@ svg { display: block; }
 .demo-play-label { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 7px 11px; border-radius: 7px; background: rgba(17,24,45,.86); color: #fff; font-size: 10px; font-weight: 700; }
 .demo-iframe { display: none; width: 100%; aspect-ratio: 16/10; border: 0; border-radius: 18px; }
 .demo-iframe.show { display: block; }
+.demo-video-poster { aspect-ratio: 16/9; }
+.demo-poster-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.demo-video-player { display: none; width: 100%; aspect-ratio: 16/9; border: 1px solid #d8dbe4; border-radius: 18px; background: #11182d; box-shadow: 0 22px 55px rgba(17,24,45,.16); }
+.demo-video-player.show { display: block; }
 .demo-feature-list { margin-top: 26px; }
-.demo-feature-list li { gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--gray-border); }
+.demo-feature-list li { display: flex; align-items: flex-start; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--gray-border); }
 .demo-feat-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--pink-pale); color: var(--pink); }
 .demo-feat-icon svg { width: 19px; height: 19px; }
-.demo-feature-list li strong { font-size: 14px; }
-.demo-feature-list li span { font-size: 12.5px; }
+.demo-feature-list li strong { display: block; margin-bottom: 3px; color: var(--navy); font-size: 14px; font-weight: 750; }
+.demo-feature-list li span { display: block; color: var(--gray-text); font-size: 12.5px; line-height: 1.6; }
 
 /* Registration – original 2-column composition, toned down */
 .reg-section { position: relative; overflow: hidden; padding: 90px 0; background: linear-gradient(145deg, #a92462 0%, #d24382 58%, #a13a7b 100%); }
