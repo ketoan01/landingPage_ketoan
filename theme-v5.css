@@ -2716,6 +2716,212 @@ i.fa-brands { display: inline-block; line-height: 1; }
   }
 }
 
+.guide-v5-chip-hkd {
+  background: rgba(18, 132, 93, .28);
+  border-color: rgba(120, 232, 185, .55);
+}
+.guide-v5-chip-hkd:hover {
+  background: #12845d;
+  border-color: #12845d;
+}
+
+/* =====================================================
+   Hộ kinh doanh (TT152/2025) Showcase Section
+   ===================================================== */
+.hkd-v5-section {
+  background:
+    radial-gradient(circle at 86% 24%, rgba(18, 132, 93, .08), transparent 44%),
+    radial-gradient(circle at 10% 80%, rgba(199, 47, 114, .05), transparent 46%),
+    #ffffff;
+  border-top: 1px solid var(--gray-border);
+}
+
+.hkd-v5-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  gap: 52px;
+  align-items: center;
+}
+
+.hkd-v5-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: #e6f7ef;
+  border: 1px solid rgba(18, 132, 93, .26);
+  color: #0e7350;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hkd-v5-copy .section-title span {
+  color: var(--pink);
+}
+
+.hkd-v5-list {
+  list-style: none;
+  margin: 24px 0 28px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hkd-v5-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f8fafb;
+  border: 1px solid #e5e9f0;
+}
+.hkd-v5-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #e6f7ef;
+  color: #12845d;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.hkd-v5-list strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+.hkd-v5-list span {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--gray-text);
+}
+
+.hkd-v5-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hkd-v5-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hkd-v5-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 13px;
+  background: #f3f5fa;
+  border: 1px solid var(--gray-border);
+  align-self: flex-start;
+}
+.hkd-v5-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #505972;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+.hkd-v5-tab:hover:not(.active) {
+  color: var(--navy);
+}
+.hkd-v5-tab.active {
+  background: #ffffff;
+  border-color: #dfe3ee;
+  color: #0e7350;
+  box-shadow: 0 3px 10px rgba(17, 24, 45, .07);
+}
+
+.hkd-v5-window {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1.5px solid #dbe0ec;
+  box-shadow: 0 22px 58px rgba(17, 24, 45, .11);
+}
+.hkd-v5-topbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #f2f4f9;
+  border-bottom: 1px solid #e2e6f0;
+}
+.hkd-v5-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.hkd-v5-dot:nth-child(1) { background: #f26c7d; }
+.hkd-v5-dot:nth-child(2) { background: #f3c14b; }
+.hkd-v5-dot:nth-child(3) { background: #56c271; }
+.hkd-v5-topbar b {
+  margin-left: 6px;
+  margin-right: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: #5e6881;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hkd-v5-pill {
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: #e6f7ef;
+  color: #12845d;
+  font-size: 10px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.hkd-v5-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f7f8fb;
+}
+
+@media (max-width: 960px) {
+  .hkd-v5-wrap {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+}
+@media (max-width: 560px) {
+  .hkd-v5-actions > * {
+    width: 100%;
+  }
+  .hkd-v5-tabs {
+    width: 100%;
+  }
+  .hkd-v5-tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 11.5px;
+  }
+}
+
+
 
 
 

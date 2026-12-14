@@ -236,4 +236,44 @@ if (faqItems.length) {
   });
 }
 
+/* Hộ kinh doanh (TT152) interactive screen preview switcher. */
+const hkdTabs = document.querySelectorAll("[data-hkd-tab]");
+if (hkdTabs.length) {
+  const HKD_VIEWS = {
+    tax: {
+      src: "assets/guides/hkd-thue-01-cnkd.png",
+      alt: "Màn hình Thuế và Bộ sổ Hộ kinh doanh Mẫu 01/CNKD trên kế toán ONE",
+      label: "app.ketoan.one · Thuế & Bộ sổ Hộ kinh doanh (TT152)"
+    },
+    overview: {
+      src: "assets/guides/hkd-tong-quan.png",
+      alt: "Màn hình Tổng quan hộ kinh doanh trên kế toán ONE",
+      label: "app.ketoan.one · Tổng quan Hộ kinh doanh (TT152)"
+    },
+    setup: {
+      src: "assets/guides/hkd-khoi-tao.png",
+      alt: "Màn hình khởi tạo hồ sơ Hộ kinh doanh TT152 trên kế toán ONE",
+      label: "app.ketoan.one · Khởi tạo hồ sơ Hộ kinh doanh"
+    }
+  };
+  const hkdImg = document.getElementById("hkdPreviewImg");
+  const hkdLabel = document.getElementById("hkdWindowLabel");
+
+  hkdTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const view = HKD_VIEWS[tab.dataset.hkdTab] || HKD_VIEWS.tax;
+      hkdTabs.forEach((btn) => {
+        const active = btn === tab;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      if (hkdImg) {
+        hkdImg.src = view.src;
+        hkdImg.alt = view.alt;
+      }
+      if (hkdLabel) hkdLabel.textContent = view.label;
+    });
+  });
+}
+
 console.info("KeToan Cloud UI loaded");

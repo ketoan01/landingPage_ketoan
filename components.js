@@ -82,6 +82,7 @@ function renderNavbar(activePage = "") {
               <a href="${root}tinh-nang/bao-cao-tai-chinh.html" class="mega-item"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Báo cáo tài chính</a>
               <a href="${root}tinh-nang/ke-toan-mua-hang.html" class="mega-item"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>Kế toán mua hàng</a>
               <a href="${root}tinh-nang/tai-san-co-dinh.html" class="mega-item"><i class="fa-solid fa-building" aria-hidden="true"></i>Tài sản cố định</a>
+              <a href="${root}index.html#ho-kinh-doanh" class="mega-item"><i class="fa-solid fa-store" aria-hidden="true"></i>Hộ kinh doanh (TT152)</a>
             </div>
           </div>
         </div>
@@ -91,7 +92,8 @@ function renderNavbar(activePage = "") {
         <div class="nav-group">
           <a href="${root}huong-dan.html" class="nav-link has-dropdown ${activePage === "huong-dan" ? "active" : ""}">Hỗ trợ</a>
           <div class="drop-wrap">
-            <a href="${root}huong-dan.html" class="drop-item"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Hướng dẫn theo phân hệ</a>
+            <a href="${root}huong-dan.html" class="drop-item"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Hướng dẫn DN &amp; HKD</a>
+            <a href="${root}huong-dan.html#ho-kinh-doanh" class="drop-item"><i class="fa-solid fa-store" aria-hidden="true"></i>Hướng dẫn Hộ kinh doanh (TT152)</a>
             <a href="${root}index.html#ho-tro" class="drop-item"><i class="fa-solid fa-headset" aria-hidden="true"></i>Hỗ trợ trực tiếp 24/7</a>
             <a href="${root}index.html#video-huong-dan" class="drop-item"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>Video hướng dẫn</a>
             <a href="${root}index.html#cau-hoi-thuong-gap" class="drop-item"><i class="fa-solid fa-circle-question" aria-hidden="true"></i>Câu hỏi thường gặp</a>

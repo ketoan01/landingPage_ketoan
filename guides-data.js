@@ -811,5 +811,73 @@ window.KETOAN_GUIDES = [
         imageCaption: "Hệ thống → Thiết lập công ty → Thiết lập kế toán (áp dụng Thông tư 99/2025/TT-BTC)"
       }
     ]
+  },
+  {
+    id: "ho-kinh-doanh",
+    order: "13",
+    name: "Hộ kinh doanh (TT152)",
+    icon: "fa-store",
+    shortDesc: "Chế độ tinh gọn dành riêng cho Hộ kinh doanh & Cá nhân kinh doanh theo Thông tư 152/2025/TT-BTC: tự động tính thuế GTGT + TNCN theo 4 nhóm ngành nghề, lập Tờ khai 01/CNKD, Phụ lục 01-2/BK-HĐKD, xuất XML chuẩn HTKK và đầy đủ Bộ 7 sổ S1-HKD → S7-HKD.",
+    submenus: [
+      "Khởi tạo hồ sơ HKD (TT152)",
+      "Tổng quan hộ kinh doanh",
+      "Tờ khai 01/CNKD & Phụ lục 01-2/BK-HĐKD",
+      "Bộ 7 sổ HKD (S1-HKD → S7-HKD)",
+      "Thiết lập thuế & ngành nghề TT152"
+    ],
+    steps: [
+      {
+        title: "Bước 1: Khởi tạo hồ sơ Hộ kinh doanh chuẩn Thông tư 152/2025/TT-BTC",
+        badge: "Thiết lập nhanh 30 giây",
+        summary: "Ngay khi tạo mới đơn vị, chọn chế độ TT152 để kích hoạt giao diện tinh gọn dành riêng cho Hộ kinh doanh — ẩn bớt các phân hệ doanh nghiệp phức tạp, chỉ giữ đúng Bộ 7 sổ HKD và tờ khai 01/CNKD.",
+        points: [
+          "Chọn <strong>Chế độ kế toán áp dụng: TT152 — Thông tư 152/2025/TT-BTC (Hộ kinh doanh, cá nhân kinh doanh)</strong>.",
+          "Nhập <strong>Tên hộ kinh doanh / Cửa hàng, Mã hộ kinh doanh</strong> và <strong>MST / CCCD chủ hộ</strong>.",
+          "Chọn sẵn <strong>Nhóm ngành nghề tính thuế mặc định</strong> (VD: <em>Hàng hóa: 1% GTGT + 0,5% TNCN</em>), <strong>Kỳ kê khai thuế</strong> (Theo Quý hoặc Theo Tháng) và <strong>Ngành nghề kinh doanh</strong> rồi bấm <strong>Tạo hộ kinh doanh</strong>."
+        ],
+        image: "assets/guides/hkd-khoi-tao.png",
+        imageAlt: "Màn hình khởi tạo hồ sơ Hộ kinh doanh TT152 trên kế toán ONE",
+        imageCaption: "Khởi tạo hồ sơ Hộ kinh doanh — chọn chế độ TT152 và nhóm ngành nghề tính thuế ngay từ đầu"
+      },
+      {
+        title: "Bước 2: Theo dõi Tổng quan hộ kinh doanh & Thuế ước tính kỳ này",
+        badge: "Giao diện tinh gọn HKD",
+        summary: "Màn hình Tổng quan hộ kinh doanh hiển thị doanh thu, chi phí, lợi nhuận, công nợ, tiền mặt, tồn kho cùng thanh ước tính thuế GTGT + TNCN phải nộp ngay trên đầu trang.",
+        points: [
+          "Thanh xanh <strong>Thuế hộ kinh doanh ước tính kỳ này</strong> tự động cập nhật số thuế GTGT, TNCN và Tổng thuế theo doanh thu thực tế phát sinh.",
+          "Truy cập nhanh chỉ với 1 click vào <strong>Bộ 7 sổ HKD (S1 → S7)</strong> hoặc <strong>Lập tờ khai 01/CNKD →</strong> ngay trên banner.",
+          "Tích hợp sẵn <strong>Bác sĩ sổ sách (100/100 điểm)</strong> trên thanh topbar và cột <strong>Cần xử lý</strong> để rà soát lỗi trước khi nộp tờ khai."
+        ],
+        image: "assets/guides/hkd-tong-quan.png",
+        imageAlt: "Màn hình Tổng quan hộ kinh doanh trên kế toán ONE",
+        imageCaption: "Tổng quan Hộ kinh doanh — ước tính thuế GTGT/TNCN tức thời, truy cập nhanh Bộ 7 sổ & 01/CNKD"
+      },
+      {
+        title: "Bước 3: Lập Tờ khai 01/CNKD, Phụ lục 01-2/BK-HĐKD & xuất XML nộp HTKK",
+        badge: "Tờ khai & Bộ 7 sổ HKD",
+        summary: "Vào Thuế & Sổ HKD (TT152) để tự động tổng hợp doanh thu từ chứng từ bán hàng vào đúng 4 nhóm ngành nghề tính thuế [28]–[31], xuất file XML chuẩn HTKK hoặc in mẫu A4.",
+        points: [
+          "Chọn kỳ kê khai (<strong>Theo Quý / Theo Tháng</strong>) và bấm <strong>Lấy tự động từ Bán hàng</strong> — phần mềm tự điền doanh thu vào đúng nhóm ngành nghề (<em>[28] Hàng hóa 1%+0,5%</em>, <em>[29] Dịch vụ 5%+2%</em>, <em>[30] Sản xuất/Vận tải 3%+1,5%</em>, <em>[31] Khác 2%+1%</em>).",
+          "Nếu hộ kinh doanh đa ngành, có thể phân bổ trực tiếp doanh thu giữa các dòng [28]–[31] và xem ngay tổng thuế GTGT + TNCN phải nộp tại chỉ tiêu <strong>[32] TỔNG CỘNG</strong>.",
+          "Bấm <strong>Xuất XML 01/CNKD (HTKK)</strong> để nạp thẳng vào phần mềm HTKK / Thuế điện tử, hoặc bấm <strong>In Mẫu 01/CNKD (A4)</strong>. Chuyển sang tab <strong>Bộ 7 sổ HKD (S1-HKD → S7-HKD)</strong> để xem đầy đủ 7 sổ theo TT152."
+        ],
+        tip: "Mọi chứng từ bán hàng ghi sổ đều tự động đổ vào bảng kê <strong>01-2/BK-HĐKD</strong> và chỉ tiêu <strong>[32]</strong> mà không cần gõ tay lại.",
+        image: "assets/guides/hkd-thue-01-cnkd.png",
+        imageAlt: "Màn hình Thuế và Bộ sổ Hộ kinh doanh Mẫu 01/CNKD trên kế toán ONE",
+        imageCaption: "Thuế & Bộ sổ HKD — tự động tính thuế theo 4 nhóm ngành nghề, xuất XML 01/CNKD chuẩn HTKK và in A4"
+      },
+      {
+        title: "Bước 4: Cấu hình lại Thuế & Ngành nghề Hộ kinh doanh khi cần",
+        badge: "Thiết lập TT152",
+        summary: "Tại Hệ thống → Thiết lập hộ kinh doanh → Thiết lập thuế & sổ HKD, chủ hộ có thể cập nhật nhóm ngành nghề mặc định, kỳ kê khai 01/CNKD và thông tin chủ hộ hiển thị trên tờ khai.",
+        points: [
+          "Kiểm tra khung <strong>Chế độ kế toán pháp lý: Thông tư 152/2025/TT-BTC (Mã chế độ: TT152)</strong>.",
+          "Chỉnh sửa linh hoạt <strong>Nhóm ngành nghề tính thuế mặc định, Kỳ kê khai thuế 01/CNKD (Theo Quý / Tháng), Tên ngành nghề kinh doanh</strong> và <strong>Họ tên chủ hộ kinh doanh</strong> rồi bấm <strong>Lưu thay đổi</strong>."
+        ],
+        image: "assets/guides/hkd-thiet-lap-tt152.png",
+        imageAlt: "Màn hình Thiết lập thuế và sổ Hộ kinh doanh TT152 trên kế toán ONE",
+        imageCaption: "Hệ thống → Thiết lập hộ kinh doanh — cấu hình ngành nghề tính thuế và kỳ kê khai 01/CNKD"
+      }
+    ]
   }
 ];
