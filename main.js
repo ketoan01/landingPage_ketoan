@@ -105,36 +105,36 @@ document.querySelectorAll(".filter-btn[data-cat]").forEach((button) => {
   });
 });
 
-/* Pricing billing cycle switcher (1 tháng / 6 tháng / 1 năm). */
+/* Pricing billing cycle switcher (2 tháng / 6 tháng / 1 năm). */
 const pricingCycleTabs = document.querySelectorAll("[data-pricing-cycle]");
 if (pricingCycleTabs.length) {
   const PRICING_PLANS = {
-    "1m": {
-      amount: "199.000",
-      unit: "/ 1 tháng",
-      caption: "Thanh toán linh hoạt theo tháng · Bao gồm 1 tháng dùng thử",
+    "2m": {
+      amount: "299.000",
+      unit: "/ 2 tháng",
+      caption: "Chỉ 149.500 đ / tháng · Bao gồm 1 tháng dùng thử",
       badge: "PHỔ BIẾN NHẤT",
-      cta: "Đăng ký gói 1 tháng",
+      cta: "Đăng ký gói 2 tháng",
       oldPrice: "",
       saveText: ""
     },
     "6m": {
-      amount: "999.000",
+      amount: "899.000",
       unit: "/ 6 tháng",
-      caption: "Chỉ 166.500 đ / tháng · Bao gồm 1 tháng dùng thử",
-      badge: "TIẾT KIỆM 16%",
+      caption: "Chỉ ~150.000 đ / tháng · Bao gồm 1 tháng dùng thử",
+      badge: "ỔN ĐỊNH 6 THÁNG",
       cta: "Đăng ký gói 6 tháng",
-      oldPrice: "1.194.000 đ",
-      saveText: "Tiết kiệm 195.000 đ"
+      oldPrice: "",
+      saveText: ""
     },
     "1y": {
-      amount: "1.499.000",
+      amount: "1.399.000",
       unit: "/ 1 năm",
-      caption: "Chỉ ~125.000 đ / tháng · Bao gồm 1 tháng dùng thử",
-      badge: "TIẾT KIỆM NHẤT · -37%",
+      caption: "Chỉ ~117.000 đ / tháng · Bao gồm 1 tháng dùng thử",
+      badge: "TIẾT KIỆM NHẤT · -22%",
       cta: "Đăng ký gói 1 năm",
-      oldPrice: "2.388.000 đ",
-      saveText: "Tiết kiệm 889.000 đ"
+      oldPrice: "1.794.000 đ",
+      saveText: "Tiết kiệm 395.000 đ"
     }
   };
 
@@ -148,24 +148,24 @@ if (pricingCycleTabs.length) {
   const savePillEl = document.getElementById("pricingSavePill");
 
   const PLAN_ORDER_META = {
-    "1m": {
-      product: "Gói PRO 1 tháng (199.000đ)",
-      message: "Tôi muốn đăng ký gói 1 tháng (199.000đ) của kế toán ONE. Nhờ Admin tư vấn kích hoạt giúp mình."
+    "2m": {
+      product: "Gói PRO 2 tháng (299.000đ)",
+      message: "Tôi muốn đăng ký gói 2 tháng (299.000đ) của kế toán ONE. Nhờ Admin tư vấn kích hoạt giúp mình."
     },
     "6m": {
-      product: "Gói PRO 6 tháng (999.000đ)",
-      message: "Tôi muốn đăng ký gói 6 tháng (999.000đ - tiết kiệm 16%) của kế toán ONE. Nhờ Admin tư vấn kích hoạt giúp mình."
+      product: "Gói PRO 6 tháng (899.000đ)",
+      message: "Tôi muốn đăng ký gói 6 tháng (899.000đ) của kế toán ONE. Nhờ Admin tư vấn kích hoạt giúp mình."
     },
     "1y": {
-      product: "Gói PRO 1 năm (1.499.000đ)",
-      message: "Tôi muốn đăng ký gói 1 năm (1.499.000đ - tiết kiệm 37%) của kế toán ONE. Nhờ Admin tư vấn kích hoạt giúp mình."
+      product: "Gói PRO 1 năm (1.399.000đ)",
+      message: "Tôi muốn đăng ký gói 1 năm (1.399.000đ - tiết kiệm 22%) của kế toán ONE. Nhờ Admin tư vấn kích hoạt giúp mình."
     }
   };
 
-  let activeCycle = "1m";
+  let activeCycle = "2m";
 
   const syncPlanModalCycle = (cycle) => {
-    const meta = PLAN_ORDER_META[cycle] || PLAN_ORDER_META["1m"];
+    const meta = PLAN_ORDER_META[cycle] || PLAN_ORDER_META["2m"];
     document.querySelectorAll("[data-modal-cycle]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.modalCycle === cycle);
     });
@@ -178,7 +178,7 @@ if (pricingCycleTabs.length) {
   };
 
   const applyPricingCycle = (cycle) => {
-    activeCycle = PRICING_PLANS[cycle] ? cycle : "1m";
+    activeCycle = PRICING_PLANS[cycle] ? cycle : "2m";
     const plan = PRICING_PLANS[activeCycle];
 
     pricingCycleTabs.forEach((tab) => {

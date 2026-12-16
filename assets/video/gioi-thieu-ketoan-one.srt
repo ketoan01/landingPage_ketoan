@@ -71,9 +71,9 @@ Chế độ tinh gọn riêng cho Hộ kinh doanh theo Thông tư 152/2025/TT-BT
 Đủ Bộ 7 sổ S1–S7, Tờ khai 01/CNKD theo 4 ngành nghề & xuất XML nộp HTKK.
 
 19
-00:02:06,416 --> 00:02:14,648
-Dùng thử miễn phí 1 tháng cho DN & Hộ kinh doanh — Gói PRO chỉ từ 199.000đ / tháng.
+00:02:06,416 --> 00:02:14,888
+Dùng thử miễn phí 1 tháng — Gói PRO từ 299.000đ / 2 tháng · 1 năm chỉ 1.399.000đ.
 
 20
-00:02:14,848 --> 00:02:22,312
+00:02:15,088 --> 00:02:22,552
 Hỗ trợ 24/7 qua Hotline 0392 405 600 / 0335 581 402 & Zalo · Truy cập ketoan.one
