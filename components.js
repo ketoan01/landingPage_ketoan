@@ -257,13 +257,18 @@ async function submitLeadForm(form, successElement) {
   button.textContent = "Đang gửi...";
   button.disabled = true;
 
+  const isPlanOrder = Boolean(data.note || data.source === "plan_modal");
+  const titleLine = isPlanOrder ? "<b>💎 ĐĂNG KÝ GÓI DỊCH VỤ MỚI</b>" : "<b>🔔 ĐĂNG KÝ DÙNG THỬ MỚI</b>";
+  const noteLine = data.note ? `📝 <b>Nội dung:</b> ${escapeHtml(data.note)}\n` : "";
+
   const htmlMessage =
-    `<b>🔔 ĐĂNG KÝ DÙNG THỬ MỚI</b>\n\n` +
+    `${titleLine}\n\n` +
     `👤 <b>Họ và tên:</b> ${escapeHtml(data.name) || "N/A"}\n` +
-    `📧 <b>Email:</b> ${escapeHtml(data.email) || "N/A"}\n` +
     `📞 <b>Số điện thoại:</b> ${escapeHtml(data.phone) || "N/A"}\n` +
+    `📧 <b>Email:</b> ${escapeHtml(data.email) || "Chưa cung cấp"}\n` +
     `🏢 <b>Mã số thuế:</b> ${escapeHtml(data.tax) || "Chưa cung cấp"}\n` +
-    `📦 <b>Sản phẩm quan tâm:</b> ${escapeHtml(data.product) || "N/A"}\n` +
+    `📦 <b>Gói / Sản phẩm:</b> ${escapeHtml(data.product) || "N/A"}\n` +
+    noteLine +
     `⏰ <b>Thời gian:</b> ${new Date().toLocaleString("vi-VN")}`;
 
   try {

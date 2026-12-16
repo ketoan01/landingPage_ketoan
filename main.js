@@ -112,7 +112,7 @@ if (pricingCycleTabs.length) {
     "1m": {
       amount: "199.000",
       unit: "/ 1 tháng",
-      caption: "Thanh toán linh hoạt theo tháng · Bao gồm 1 tuần dùng thử",
+      caption: "Thanh toán linh hoạt theo tháng · Bao gồm 1 tháng dùng thử",
       badge: "PHỔ BIẾN NHẤT",
       cta: "Đăng ký gói 1 tháng",
       oldPrice: "",
@@ -121,7 +121,7 @@ if (pricingCycleTabs.length) {
     "6m": {
       amount: "999.000",
       unit: "/ 6 tháng",
-      caption: "Chỉ 166.500 đ / tháng · Bao gồm 1 tuần dùng thử",
+      caption: "Chỉ 166.500 đ / tháng · Bao gồm 1 tháng dùng thử",
       badge: "TIẾT KIỆM 16%",
       cta: "Đăng ký gói 6 tháng",
       oldPrice: "1.194.000 đ",
@@ -130,7 +130,7 @@ if (pricingCycleTabs.length) {
     "1y": {
       amount: "1.499.000",
       unit: "/ 1 năm",
-      caption: "Chỉ ~125.000 đ / tháng · Bao gồm 1 tuần dùng thử",
+      caption: "Chỉ ~125.000 đ / tháng · Bao gồm 1 tháng dùng thử",
       badge: "TIẾT KIỆM NHẤT · -37%",
       cta: "Đăng ký gói 1 năm",
       oldPrice: "2.388.000 đ",
@@ -147,11 +147,42 @@ if (pricingCycleTabs.length) {
   const oldPriceEl = document.getElementById("pricingOldPrice");
   const savePillEl = document.getElementById("pricingSavePill");
 
+  const PLAN_ORDER_META = {
+    "1m": {
+      product: "Gói PRO 1 tháng (199.000đ)",
+      message: "Tôi muốn đăng ký gói 1 tháng (199.000đ) của kế toán ONE. Nhờ Admin tư vấn kích hoạt giúp mình."
+    },
+    "6m": {
+      product: "Gói PRO 6 tháng (999.000đ)",
+      message: "Tôi muốn đăng ký gói 6 tháng (999.000đ - tiết kiệm 16%) của kế toán ONE. Nhờ Admin tư vấn kích hoạt giúp mình."
+    },
+    "1y": {
+      product: "Gói PRO 1 năm (1.499.000đ)",
+      message: "Tôi muốn đăng ký gói 1 năm (1.499.000đ - tiết kiệm 37%) của kế toán ONE. Nhờ Admin tư vấn kích hoạt giúp mình."
+    }
+  };
+
+  let activeCycle = "1m";
+
+  const syncPlanModalCycle = (cycle) => {
+    const meta = PLAN_ORDER_META[cycle] || PLAN_ORDER_META["1m"];
+    document.querySelectorAll("[data-modal-cycle]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.modalCycle === cycle);
+    });
+    const zaloMsgEl = document.getElementById("planModalZaloMsg");
+    const productInput = document.getElementById("planModalProduct");
+    const noteInput = document.getElementById("planModalNote");
+    if (zaloMsgEl) zaloMsgEl.textContent = meta.message;
+    if (productInput) productInput.value = meta.product;
+    if (noteInput) noteInput.value = meta.message;
+  };
+
   const applyPricingCycle = (cycle) => {
-    const plan = PRICING_PLANS[cycle] || PRICING_PLANS["1m"];
+    activeCycle = PRICING_PLANS[cycle] ? cycle : "1m";
+    const plan = PRICING_PLANS[activeCycle];
 
     pricingCycleTabs.forEach((tab) => {
-      const isActive = tab.dataset.pricingCycle === cycle;
+      const isActive = tab.dataset.pricingCycle === activeCycle;
       tab.classList.toggle("active", isActive);
       tab.setAttribute("aria-selected", String(isActive));
     });
@@ -177,11 +208,111 @@ if (pricingCycleTabs.length) {
         compareRow.hidden = true;
       }
     }
+
+    syncPlanModalCycle(activeCycle);
   };
 
   pricingCycleTabs.forEach((tab) => {
     tab.addEventListener("click", () => applyPricingCycle(tab.dataset.pricingCycle));
   });
+
+  /* Plan Order Modal: Zalo redirect + prefilled contact form */
+  const planModal = document.getElementById("planOrderModal");
+  const planOpenBtn = document.getElementById("pricingProCta");
+  const planForm = document.getElementById("planOrderForm");
+  const planSuccess = document.getElementById("planOrderSuccess");
+  const planZaloBtn = document.getElementById("planZaloBtn");
+  const planZaloStatus = document.getElementById("planZaloStatus");
+
+  const openPlanModal = () => {
+    if (!planModal) return;
+    if (planForm) {
+      planForm.style.display = "";
+      planForm.hidden = false;
+    }
+    if (planSuccess) {
+      planSuccess.style.display = "none";
+      planSuccess.hidden = true;
+    }
+    if (planZaloStatus) {
+      planZaloStatus.textContent = "Tự động sao chép lời nhắn khi mở Zalo";
+      planZaloStatus.classList.remove("plan-modal-copied");
+    }
+    syncPlanModalCycle(activeCycle);
+    planModal.hidden = false;
+    requestAnimationFrame(() => planModal.classList.add("is-open"));
+    document.body.style.overflow = "hidden";
+  };
+
+  const closePlanModal = () => {
+    if (!planModal) return;
+    planModal.classList.remove("is-open");
+    document.body.style.overflow = "";
+    window.setTimeout(() => {
+      if (!planModal.classList.contains("is-open")) planModal.hidden = true;
+    }, 200);
+  };
+
+  if (planOpenBtn) {
+    planOpenBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      openPlanModal();
+    });
+  }
+
+  document.querySelectorAll("[data-modal-cycle]").forEach((btn) => {
+    btn.addEventListener("click", () => applyPricingCycle(btn.dataset.modalCycle));
+  });
+
+  document.querySelectorAll("[data-close-plan-modal]").forEach((el) => {
+    el.addEventListener("click", closePlanModal);
+  });
+
+  if (planModal) {
+    planModal.addEventListener("click", (e) => {
+      if (e.target === planModal) closePlanModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !planModal.hidden) closePlanModal();
+    });
+  }
+
+  if (planZaloBtn) {
+    planZaloBtn.addEventListener("click", async () => {
+      const msg = (document.getElementById("planModalZaloMsg")?.textContent || "").trim();
+      if (msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(msg);
+          } else {
+            const tmp = document.createElement("textarea");
+            tmp.value = msg;
+            tmp.style.position = "fixed";
+            tmp.style.opacity = "0";
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand("copy");
+            document.body.removeChild(tmp);
+          }
+          if (planZaloStatus) {
+            planZaloStatus.textContent = "✓ Đã sao chép nội dung — dán vào khung chat Zalo để gửi ngay!";
+            planZaloStatus.classList.add("plan-modal-copied");
+          }
+        } catch (err) {
+          /* ignore clipboard fallback errors */
+        }
+      }
+    });
+  }
+
+  if (planForm && planSuccess) {
+    planForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (typeof submitLeadForm === "function") {
+        submitLeadForm(planForm, planSuccess);
+      }
+    });
+  }
 }
 
 /* Support 24/7: quick copy phone number buttons. */

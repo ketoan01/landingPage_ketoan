@@ -2921,6 +2921,374 @@ i.fa-brands { display: inline-block; line-height: 1; }
   }
 }
 
+/* =====================================================
+   Plan Order Modal (Zalo + Contact Form)
+   ===================================================== */
+button.pricing-v5-cta {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.plan-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 20, 38, .62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s ease, visibility .2s ease;
+}
+.plan-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+.plan-modal-backdrop[hidden] {
+  display: none;
+}
+
+.plan-modal-dialog {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #e3e7f1;
+  box-shadow: 0 28px 80px rgba(17, 24, 45, .28);
+  padding: 22px 24px 20px;
+  transform: translateY(10px) scale(.985);
+  transition: transform .22s cubic-bezier(.2, .7, .2, 1);
+}
+.plan-modal-backdrop.is-open .plan-modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.plan-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 99px;
+  border: 1px solid #e2e6f0;
+  background: #f6f7fb;
+  color: #555e75;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.plan-modal-close:hover {
+  background: var(--pink-pale);
+  border-color: rgba(199, 47, 114, .35);
+  color: var(--pink);
+}
+
+.plan-modal-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: var(--pink-pale);
+  color: var(--pink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.plan-modal-title {
+  margin: 0 36px 4px 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.025em;
+  color: var(--navy);
+  line-height: 1.25;
+}
+.plan-modal-sub {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: var(--gray-text);
+  line-height: 1.5;
+}
+
+.plan-modal-cycles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.plan-modal-cycle-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e6f0;
+  background: #f8f9fc;
+  color: var(--navy);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+.plan-modal-cycle-btn strong {
+  font-size: 13px;
+  font-weight: 800;
+}
+.plan-modal-cycle-btn span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray-text);
+}
+.plan-modal-cycle-btn:hover {
+  border-color: rgba(199, 47, 114, .45);
+}
+.plan-modal-cycle-btn.active {
+  border-color: var(--pink);
+  background: var(--pink-pale);
+  box-shadow: 0 6px 16px rgba(199, 47, 114, .12);
+}
+.plan-modal-cycle-btn.active strong,
+.plan-modal-cycle-btn.active span {
+  color: var(--pink-deep);
+}
+
+.plan-modal-zalo-box {
+  padding: 16px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #f2f8ff 0%, #ffffff 100%);
+  border: 1.5px solid rgba(0, 104, 255, .26);
+  margin-bottom: 16px;
+}
+.plan-modal-zalo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.plan-modal-zalo-head strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0054d1;
+}
+.plan-modal-zalo-tag {
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #e1eeff;
+  color: #0068ff;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.plan-modal-zalo-msg {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px dashed rgba(0, 104, 255, .32);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #2c354b;
+  margin-bottom: 12px;
+}
+.plan-modal-zalo-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.plan-modal-zalo-btn {
+  flex: 1 1 220px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 11px;
+  border: 0;
+  background: #0068ff;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 104, 255, .24);
+  transition: background var(--transition), transform var(--transition);
+}
+.plan-modal-zalo-btn:hover {
+  background: #0054d1;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.plan-modal-zalo-hint {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  color: #4f5e7a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.plan-modal-zalo-hint a {
+  color: #0054d1;
+  font-weight: 700;
+  text-decoration: none;
+}
+.plan-modal-zalo-hint a:hover {
+  text-decoration: underline;
+}
+.plan-modal-copied {
+  color: var(--green) !important;
+  font-weight: 750;
+}
+
+.plan-modal-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  font-size: 11.5px;
+  font-weight: 750;
+  color: #707a93;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.plan-modal-divider::before,
+.plan-modal-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e5e8f2;
+}
+
+.plan-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.plan-modal-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.plan-modal-field label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 750;
+  color: #39425a;
+}
+.plan-modal-field input,
+.plan-modal-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #dde1ec;
+  background: #fafbfe;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 13.5px;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+.plan-modal-field textarea {
+  resize: vertical;
+  min-height: 68px;
+  line-height: 1.5;
+}
+.plan-modal-field input:focus,
+.plan-modal-field textarea:focus {
+  outline: none;
+  border-color: var(--pink);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(199, 47, 114, .12);
+}
+
+.plan-modal-submit {
+  margin-top: 2px;
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--pink);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(199, 47, 114, .25);
+  transition: background var(--transition), transform var(--transition);
+}
+.plan-modal-submit:hover {
+  background: var(--pink-deep);
+  transform: translateY(-1px);
+}
+.plan-modal-submit:disabled {
+  opacity: .7;
+  cursor: wait;
+}
+
+.plan-modal-success {
+  text-align: center;
+  padding: 18px 12px 6px;
+}
+.plan-modal-success-ico {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #e6f7ef;
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  margin: 0 auto 12px;
+}
+.plan-modal-success h4 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.plan-modal-success p {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--gray-text);
+  line-height: 1.55;
+}
+
+@media (max-width: 560px) {
+  .plan-modal-dialog {
+    padding: 20px 16px 18px;
+    border-radius: 18px;
+  }
+  .plan-modal-title {
+    font-size: 19px;
+  }
+  .plan-modal-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 
 
